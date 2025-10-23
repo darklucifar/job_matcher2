@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>登入</h2>
+<form method="post">
+  <div class="mb-3">
+    <label class="form-label">Email</label>
+    <input class="form-control" name="email" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">密碼</label>
+    <input class="form-control" type="password" name="password" required>
+  </div>
+  <button class="btn btn-primary" type="submit">Login</button>
+</form>
+{% endblock %}

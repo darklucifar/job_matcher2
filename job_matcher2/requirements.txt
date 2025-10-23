@@ -1,0 +1,10 @@
+Flask
+Flask-SQLAlchemy
+pymysql
+requests
+beautifulsoup4
+lxml
+scikit-learn
+selenium
+werkzeug
+bs4

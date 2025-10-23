@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>搜尋職缺</h2>
+
+<form method="post" class="mb-4">
+  <div class="mb-3">
+    <label class="form-label">技能（可編輯）</label>
+    <input class="form-control" name="skills" value="{{ user_skills or '' }}">
+  </div>
+  <div class="mb-3">
+    <label class="form-label">職缺名稱</label>
+    <input class="form-control" name="job_title" value="{{ keyword or '' }}" placeholder="例如：資料分析師">
+  </div>
+  <div class="mb-3 form-check">
+    <input type="checkbox" class="form-check-input" id="save_skills" name="save_skills">
+    <label class="form-check-label" for="save_skills">儲存技能到個人設定</label>
+  </div>
+  <button class="btn btn-primary" type="submit">Search</button>
+</form>
+
+{% if results %}
+  <h3>搜尋結果</h3>
+  <table class="table table-striped">
+    <thead>
+      <tr><th>來源</th><th>職缺名稱</th><th>公司</th><th>適合度(%)</th><th>動作</th></tr>
+    </thead>
+    <tbody>
+      {% for r in results %}
+        <tr>
+       
+          <td>{{ r.source }}</td>
+          <td><a href="{{ r.jobLink }}" target="_blank">{{ r.title }}</a></td>
+          <td>{{ r.company }}</td>
+          <td>{{ r.match_score }}</td>
+          <td>
+            <form style="display:inline" action="{{ url_for('save_job', job_id=r.id) }}" method="post">
+              <button class="btn btn-sm btn-success" type="submit">儲存</button>
+            </form>
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endif %}
+{% endblock %}

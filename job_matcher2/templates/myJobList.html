@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>我的職缺列表</h2>
+
+{% if jobs %}
+  <table class="table">
+    <thead>
+      <tr><th>職缺</th><th>公司</th><th>適合度(%)</th><th>動作</th></tr>
+    </thead>
+    <tbody>
+      {% for job in jobs %}
+      <tr>
+        <td><a href="{{ job.link }}" target="_blank">{{ job.title }}</a></td>
+        <td>{{ job.company }}</td>
+        <td>{{ job.match_score }}</td>
+        <td>
+          <form method="post" action="{{ url_for('delete_job', job_id=job.id) }}" style="display:inline;">
+            <button class="btn btn-sm btn-danger">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <h4>我的職缺適合度分佈</h4>
+  <canvas id="scoreChart" width="400" height="150"></canvas>
+
+  <script>
+    const labels = {{ labels|tojson }};
+    const data = {{ scores|tojson }};
+    const ctx = document.getElementById('scoreChart').getContext('2d');
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: labels,
+        datasets: [{
+          label: '匹配度(%)',
+          data: data,
+          backgroundColor: 'rgba(54, 162, 235, 0.6)',
+          borderColor: 'rgba(54, 162, 235, 1)',
+          borderWidth: 1
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+      }
+    });
+  </script>
+{% else %}
+  <p>目前沒有儲存的職缺。</p>
+{% endif %}
+{% endblock %}
